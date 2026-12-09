@@ -146,6 +146,48 @@ $lead = [
     'user_agent' => substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300),
 ];
 
+// Also hand the enquiry to the Workflow app's CRM (workflow.megatechzy.com), which assigns it to a salesperson.
+// Settings in includes/workflow-config.php (not in git) or the WORKFLOW_LEAD_URL / WORKFLOW_LEAD_TOKEN environment.
+// Never blocks the visitor: if the CRM is down the enquiry is still mailed and saved in storage/leads.jsonl.
+$workflowConfig = [];
+$workflowConfigFile = dirname(__DIR__) . '/includes/workflow-config.php';
+if (is_file($workflowConfigFile)) {
+    $configuredWorkflow = require $workflowConfigFile;
+    if (is_array($configuredWorkflow)) {
+        $workflowConfig = $configuredWorkflow;
+    }
+}
+$workflowUrl = (string) ($workflowConfig['url'] ?? getenv('WORKFLOW_LEAD_URL') ?: '');
+$workflowToken = (string) ($workflowConfig['token'] ?? getenv('WORKFLOW_LEAD_TOKEN') ?: '');
+$lead['crm'] = 'off';
+if ($workflowUrl !== '' && $workflowToken !== '' && function_exists('curl_init')) {
+    $crm = curl_init($workflowUrl);
+    curl_setopt_array($crm, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => json_encode([
+            'name' => $name, 'phone' => $phone, 'email' => $email, 'company' => $company,
+            'service' => $service, 'message' => $message, 'context' => $context,
+        ]),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 8,
+        CURLOPT_HTTPHEADER => [
+            'Accept: application/json',
+            'Content-Type: application/json',
+            'X-Lead-Token: ' . $workflowToken,
+            'User-Agent: MegaTechzyWebsite/1.0',
+        ],
+    ]);
+    curl_exec($crm);
+    $crmStatus = (int) curl_getinfo($crm, CURLINFO_RESPONSE_CODE);
+    $crmError = curl_error($crm);
+    curl_close($crm);
+    $lead['crm'] = $crmStatus >= 200 && $crmStatus < 300 ? 'sent' : 'failed ' . $crmStatus;
+    if ($lead['crm'] !== 'sent') {
+        error_log('Mega Techzy Workflow CRM error: ' . $crmStatus . ' ' . $crmError);
+    }
+}
+
 $subject = 'New Mega Techzy enquiry: ' . $service;
 $body = "New website enquiry\n\n"
     . "Name: {$name}\n"

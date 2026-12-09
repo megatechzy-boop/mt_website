@@ -3,4 +3,5 @@ storage/qa/
 vendor/
 .env
 includes/mail-config.php
+includes/workflow-config.php
 storage/rate-*.json
