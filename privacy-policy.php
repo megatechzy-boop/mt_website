@@ -2,10 +2,10 @@
 require __DIR__ . '/includes/config.php';
 $pageMeta = [
     'title' => 'Privacy Policy - Mega Techzy',
-    'description' => 'Read how Mega Techzy collects, uses, protects and manages information submitted through this website and its enquiry forms.',
+    'description' => 'How Mega Techzy collects, uses, keeps and protects personal data from this website under India\'s DPDP Act, and how to use your rights.',
     'path' => 'privacy-policy',
     'schema_type' => 'WebPage',
-    'about' => ['Mega Techzy privacy policy', 'website enquiries', 'analytics and cookies'],
+    'about' => ['Mega Techzy privacy policy', 'Digital Personal Data Protection Act 2023', 'website enquiries', 'cookies and consent'],
 ];
 $pageSchemas = [breadcrumb_schema([
     ['name' => 'Home', 'path' => ''],
@@ -19,36 +19,92 @@ include __DIR__ . '/includes/navbar.php';
         <div class="container narrow">
             <p class="eyebrow">Privacy</p>
             <h1>Privacy Policy</h1>
-            <p>This policy explains what information Mega Techzy receives through this website, why we use it and the choices available to you.</p>
+            <p>What personal data Mega Techzy collects through this website, why, how long we keep it, and how you can use your rights under India's Digital Personal Data Protection Act, 2023 (DPDP Act).</p>
         </div>
     </section>
     <article class="section article">
         <div class="container narrow">
-            <p><strong>Last updated: 17 August 2026</strong></p>
+            <p><strong>Last updated: 10 December 2026</strong></p>
 
-            <h2>Information we collect</h2>
-            <p>When you submit an enquiry, we may receive the details you provide, such as your name, email address, phone number, company, website, service interest and message. Our server may also process standard technical information needed to deliver and secure the site, such as an IP address, browser type, requested pages and timestamps.</p>
+            <p><strong>In short:</strong> we collect the details you type into our enquiry form only to reply to you, with your consent. We do not sell your data. Analytics and ads cookies run only if you click Accept. We keep enquiry details for up to 2 years. You can ask us to see, correct or delete your data at any time by writing to <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a>.</p>
 
-            <h2>How we use information</h2>
-            <p>We use submitted information to respond to enquiries, understand project requirements, prepare proposals, provide requested services, maintain business records, prevent abuse and improve our website and customer journey. We do not sell personal information.</p>
+            <h2>Who we are</h2>
+            <p>Mega Techzy, Solapur, Maharashtra, India (&ldquo;we&rdquo;, &ldquo;us&rdquo;) runs www.megatechzy.com and decides how the personal data collected here is used. Under the DPDP Act we are the Data Fiduciary for this data.</p>
 
-            <h2>Analytics and cookies</h2>
-            <p>This website uses Google Analytics to understand aggregate website activity and measure actions such as enquiries. The analytics script is loaded after a visitor interacts with the page. Google may process device, browser and usage information under its own terms. You can limit cookies through your browser settings or use available browser privacy controls.</p>
+            <h2>What we collect</h2>
+            <ul>
+                <li><strong>Enquiry form:</strong> your name, phone number, email address, company name (optional), the service you are interested in, your message, and which page the form was on.</li>
+                <li><strong>Your consent:</strong> the date and version of this policy you agreed to when you sent the form.</li>
+                <li><strong>Security data:</strong> to block spam and abuse, our server briefly uses your IP address. Cloudflare Turnstile, our &ldquo;I am human&rdquo; check, may also process your IP address and browser details.</li>
+                <li><strong>Analytics and ads data, only if you click Accept:</strong> pages visited, device and browser type, approximate location and actions such as sending an enquiry, through Google Analytics and the Meta (Facebook) Pixel.</li>
+            </ul>
+            <p>We do not ask for passwords, payment details, government ID numbers or health information on this website. Please do not put such details in the message box.</p>
 
-            <h2>Sharing and service providers</h2>
-            <p>Information may be handled by service providers that support website hosting, email, analytics, security or project delivery. We share only what is reasonably needed for the relevant purpose. We may also disclose information when required by law or to protect the rights, safety and security of Mega Techzy, our clients or others.</p>
+            <h2>Why we use it</h2>
+            <ul>
+                <li>To reply to your enquiry by phone, WhatsApp or email, understand your needs and send you a proposal.</li>
+                <li>To keep a record of enquiries in our internal customer management system (CRM), so the right team member follows up.</li>
+                <li>To protect the website and form from spam, fraud and abuse.</li>
+                <li>If you accept cookies: to measure website visits and the results of our own advertising.</li>
+            </ul>
+            <p>We use your data only for these purposes. We do not sell or rent it, and we do not add you to marketing lists unless you ask us to.</p>
 
-            <h2>Retention and security</h2>
-            <p>We keep information only as long as reasonably necessary for the purpose for which it was collected, including enquiry follow-up, service delivery, legal obligations and dispute prevention. We use reasonable administrative and technical safeguards, but no internet transmission or storage system can be guaranteed completely secure.</p>
+            <h2>Your consent</h2>
+            <p>We use the data you type into the form because you agree to it: the form cannot be sent without ticking the consent box. Analytics and ads cookies are used only after you click Accept on the cookie banner. You can withdraw consent at any time, as easily as you gave it: email <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a> to stop us using your enquiry details, or use <button class="footer-cookie-link" type="button" data-cookie-settings>Cookie settings</button> to change your cookie choice. Withdrawing consent does not affect what was done before you withdrew it.</p>
 
-            <h2>Your choices</h2>
-            <p>You may ask us to review, correct or delete personal information you have submitted, subject to legal and legitimate business record requirements. You may also ask us to stop non-essential marketing communication.</p>
+            <h2 id="cookies">Cookies</h2>
+            <ul>
+                <li><strong>Always on (needed):</strong> a session cookie that keeps the enquiry form secure. Cloudflare Turnstile may also set cookies needed for its security check.</li>
+                <li><strong>Only after Accept:</strong> Google Analytics cookies (such as <code>_ga</code>) and Meta Pixel cookies (such as <code>_fbp</code>).</li>
+            </ul>
+            <p>If you click Reject, or make no choice, Google Analytics and the Meta Pixel do not load. Your choice is saved in your browser and you can change it any time with &ldquo;Cookie settings&rdquo; at the bottom of every page.</p>
 
-            <h2>External links and changes</h2>
-            <p>Our pages may link to third-party websites whose privacy practices are outside our control. We may update this policy when our website, services or legal obligations change; the date above will show the latest published version.</p>
+            <h2>Who we share it with</h2>
+            <p>We share only what each service needs to do its job for us:</p>
+            <ul>
+                <li><strong>Our web host</strong>, which stores the website, the enquiry records and our CRM.</li>
+                <li><strong>FormSubmit</strong> (formsubmit.co), which delivers your enquiry to our email inbox, and <strong>our email provider</strong>.</li>
+                <li><strong>Cloudflare</strong>, for the Turnstile spam check.</li>
+                <li><strong>Meta (WhatsApp)</strong>, if we reply to you on WhatsApp.</li>
+                <li><strong>Google and Meta</strong>, only if you click Accept on the cookie banner.</li>
+            </ul>
+            <p>Some of these services may process data outside India. We may also disclose data when the law requires it, or to protect our rights or someone's safety.</p>
 
-            <h2>Contact us</h2>
-            <p>For a privacy question or request, email <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a> or use the <a href="/contact">contact page</a>.</p>
+            <h2>How long we keep it</h2>
+            <ul>
+                <li><strong>Enquiry details:</strong> up to 2 years after we receive them, then deleted. The website's own copy is deleted automatically.</li>
+                <li><strong>If you become our client:</strong> for as long as we work together, and afterwards for as long as tax and accounting law requires.</li>
+                <li><strong>Spam and security logs:</strong> 30 days. Rate-limit records: 1 day.</li>
+                <li><strong>Analytics data:</strong> as set in Google Analytics and Meta, and only if you clicked Accept.</li>
+            </ul>
+            <p>If you withdraw consent or ask us to delete your data, we delete it sooner, unless a law requires us to keep it.</p>
+
+            <h2>How we protect it</h2>
+            <p>The website uses HTTPS. Enquiry files cannot be opened from the web. Our CRM needs a login, and each salesperson sees only the enquiries given to them. If a personal data breach happens, we will inform the people affected and the Data Protection Board of India as the law requires.</p>
+
+            <h2>Your rights</h2>
+            <p>Under the DPDP Act you can ask us to:</p>
+            <ul>
+                <li>tell you what personal data of yours we have, how we use it, and who we shared it with;</li>
+                <li>correct, complete or update your data;</li>
+                <li>delete your data, unless a law requires us to keep it;</li>
+                <li>stop using your data, by withdrawing consent;</li>
+                <li>answer a complaint through our Grievance Officer;</li>
+                <li>let a person you nominate use these rights if you die or cannot act yourself.</li>
+            </ul>
+            <p>To use any of these rights, email <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a> from the email address or with the phone number you gave us, so we can confirm it is you. We will reply as soon as we can, and within 30 days.</p>
+
+            <h2>Grievance Officer</h2>
+            <p>For a complaint or question about your personal data, contact our Grievance Officer:<br>
+            Grievance Officer, Mega Techzy, Solapur, Maharashtra, India<br>
+            Email: <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a></p>
+            <p>If you are not satisfied with our reply, you can complain to the Data Protection Board of India.</p>
+
+            <h2>Children</h2>
+            <p>This website and its enquiry form are meant for adults. Please do not send an enquiry if you are under 18. If we learn that we received a child's data without a parent's consent, we will delete it.</p>
+
+            <h2>Links and changes</h2>
+            <p>Our pages link to other websites, such as our clients' websites. Their privacy practices are their own. We may update this policy when our website, services or the law change. The date at the top shows the latest version. If a change affects how we use data you already gave us, we will ask for your consent again where the law requires it.</p>
         </div>
     </article>
 </main>

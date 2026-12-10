@@ -32,6 +32,54 @@ if (!is_dir($storageDir)) {
     mkdir($storageDir, 0755, true);
 }
 
+// Data retention (DPDP, see privacy-policy.php), once a day: website copies of enquiries 2 years,
+// the spam log 30 days, per-IP rate files 1 day. Old enquiry lines also lose IP / browser fields.
+function prune_storage(string $storageDir): void
+{
+    $marker = $storageDir . '/.last-cleanup';
+    if (is_file($marker) && filemtime($marker) > time() - 86400) {
+        return;
+    }
+    touch($marker);
+    $keep = static function (string $file, int $maxAge, bool $stripTech) {
+        if (!is_file($file)) {
+            return;
+        }
+        $handle = fopen($file, 'c+');
+        if ($handle === false || !flock($handle, LOCK_EX)) {
+            return;
+        }
+        $out = [];
+        while (($line = fgets($handle)) !== false) {
+            $row = json_decode($line, true);
+            if (!is_array($row)) {
+                continue;
+            }
+            $at = strtotime((string) ($row['created_at'] ?? '')) ?: 0;
+            if ($at < time() - $maxAge) {
+                continue;
+            }
+            if ($stripTech) {
+                unset($row['ip'], $row['user_agent']);
+            }
+            $out[] = json_encode($row, JSON_UNESCAPED_SLASHES) . PHP_EOL;
+        }
+        ftruncate($handle, 0);
+        rewind($handle);
+        fwrite($handle, implode('', $out));
+        flock($handle, LOCK_UN);
+        fclose($handle);
+    };
+    $keep($storageDir . '/leads.jsonl', 2 * 365 * 86400, true);
+    $keep($storageDir . '/spam.jsonl', 30 * 86400, false);
+    foreach (glob($storageDir . '/rate-*.json') ?: [] as $rate) {
+        if (filemtime($rate) < time() - 86400) {
+            @unlink($rate);
+        }
+    }
+}
+prune_storage($storageDir);
+
 // Spam is answered like a normal success so bots get no signal to adapt to,
 // and logged privately so false positives can be reviewed.
 function reject_as_spam(string $reason, string $storageDir): void
@@ -64,6 +112,37 @@ if ($formAge < 4) {
 }
 if (($_POST['human_check'] ?? '') !== 'mt-' . substr((string) ($_POST['csrf_token'] ?? ''), 0, 12)) {
     reject_as_spam('no human interaction', $storageDir);
+}
+
+// Cloudflare Turnstile, when keys are set (includes/turnstile-config.php). A real visitor who fails
+// it is told so (not answered like spam). If Cloudflare cannot be reached the enquiry still goes through.
+$turnstile = turnstile_keys();
+if ($turnstile['secret'] !== '' && function_exists('curl_init')) {
+    $token = (string) ($_POST['cf-turnstile-response'] ?? '');
+    $check = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    curl_setopt_array($check, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'secret' => $turnstile['secret'],
+            'response' => $token,
+            'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+        ]),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 8,
+    ]);
+    $checkBody = curl_exec($check);
+    $checkStatus = (int) curl_getinfo($check, CURLINFO_RESPONSE_CODE);
+    curl_close($check);
+    $checkResult = is_string($checkBody) ? json_decode($checkBody, true) : null;
+    if ($checkStatus === 200 && is_array($checkResult) && empty($checkResult['success'])) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'message' => 'Please complete the security check above the button and try again.']);
+        exit;
+    }
+    if ($checkStatus !== 200 || !is_array($checkResult)) {
+        error_log('Mega Techzy Turnstile check could not run: ' . $checkStatus);
+    }
 }
 
 // Session limits are easy to dodge by dropping cookies, so also cap per IP.
@@ -110,6 +189,9 @@ if (!in_array($service, $validServices, true)) {
 if (strlen(preg_replace('/\D/', '', $phone) ?? '') < 10) {
     $errors[] = 'Please enter a valid phone number.';
 }
+if (($_POST['consent'] ?? '') !== 'yes') {
+    $errors[] = 'Please tick the box to agree to the Privacy Policy.';
+}
 
 if ($errors) {
     http_response_code(422);
@@ -142,8 +224,7 @@ $lead = [
     'service' => $service,
     'message' => $message,
     'context' => $context,
-    'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
-    'user_agent' => substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300),
+    'consent' => PRIVACY_NOTICE_VERSION,
 ];
 
 // Also hand the enquiry to the Workflow app's CRM (workflow.megatechzy.com), which assigns it to a salesperson.

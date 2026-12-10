@@ -35,6 +35,13 @@ $serviceChoices = $serviceChoices ?? service_options($services ?? []);
             <textarea name="message" rows="4" maxlength="1200" placeholder="Tell us what you want to improve"></textarea>
         </label>
     </div>
+    <label class="consent-check">
+        <input type="checkbox" name="consent" value="yes" required>
+        <span>I agree that Mega Techzy may use these details to reply to my enquiry and contact me about it by phone, WhatsApp or email, as explained in the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+    </label>
+    <?php if (turnstile_keys()['site'] !== ''): ?>
+        <div class="cf-turnstile" data-sitekey="<?= e(turnstile_keys()['site']); ?>" data-appearance="interaction-only" data-size="flexible"></div>
+    <?php endif; ?>
     <button class="btn btn-primary" type="submit">Request Strategy Call <?= icon_svg('arrow'); ?></button>
     <p class="form-note" data-form-status aria-live="polite">We usually respond within one business day.</p>
 </form>

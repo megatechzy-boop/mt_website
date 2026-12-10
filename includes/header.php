@@ -52,40 +52,39 @@ $schemas = array_merge(
     <meta name="twitter:image" content="<?= e($ogImage); ?>">
     <meta name="theme-color" content="#0b1020">
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        (function () {
-            var loaded = false;
-            var loadAnalytics = function () {
-                if (loaded) return;
-                loaded = true;
-                ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (eventName) {
-                    window.removeEventListener(eventName, loadAnalytics);
+        // Google Analytics and Meta Pixel load only after the visitor clicks Accept on the cookie
+        // banner (DPDP consent, saved in localStorage 'mt_consent'). Reject or no choice = neither loads.
+        window.mtLoadTracking = function () {
+            if (window.mtTrackingLoaded) return;
+            window.mtTrackingLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', 'G-EQ0FXSWDD4');
+            var tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-EQ0FXSWDD4';
+            document.head.appendChild(tag);
+            !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+            n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+            document,'script','https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '4613635618912711');
+            fbq('track', 'PageView');
+        };
+        try {
+            if (localStorage.getItem('mt_consent') === 'granted') {
+                var mtStart = function () {
+                    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (name) { window.removeEventListener(name, mtStart); });
+                    window.mtLoadTracking();
+                };
+                ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (name) {
+                    window.addEventListener(name, mtStart, { passive: true, once: true });
                 });
-                var tag = document.createElement('script');
-                tag.async = true;
-                tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-EQ0FXSWDD4';
-                document.head.appendChild(tag);
-                gtag('config', 'G-EQ0FXSWDD4');
-            };
-            ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (eventName) {
-                window.addEventListener(eventName, loadAnalytics, { passive: true, once: true });
-            });
-        }());
+            }
+        } catch (error) {}
     </script>
-    <!-- Meta Pixel -->
-    <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '4613635618912711');
-    fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="icon" type="image/png" href="<?= e(asset_url('icons/favicon-transparent.png')); ?>">
     <link rel="apple-touch-icon" href="<?= e(asset_url('icons/favicon-transparent.png')); ?>">
     <link rel="preload" as="image" href="<?= e(asset_url('images/mega-techzy-logo-460.webp')); ?>" type="image/webp" fetchpriority="high">
@@ -96,5 +95,4 @@ $schemas = array_merge(
     <?php endforeach; ?>
 </head>
 <body>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4613635618912711&ev=PageView&noscript=1"></noscript>
 <a class="skip-link" href="#main">Skip to content</a>

@@ -35,6 +35,42 @@
         if (event.key === 'Escape') closeModal();
     });
 
+    // Cookie banner (DPDP): GA + Meta Pixel load only after Accept; the choice is kept in localStorage.
+    const banner = document.querySelector('[data-cookie-banner]');
+    const readConsent = () => {
+        try { return localStorage.getItem('mt_consent'); } catch (error) { return null; }
+    };
+    const clearTrackingCookies = () => {
+        const host = location.hostname.replace(/^www\./, '');
+        document.cookie.split(';').map((part) => part.split('=')[0].trim())
+            .filter((name) => /^(_ga|_gid|_gat|_fbp|_fbc)/.test(name))
+            .forEach((name) => {
+                [location.hostname, '.' + host, ''].forEach((domain) => {
+                    document.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
+                });
+            });
+    };
+    if (banner) {
+        if (!readConsent()) banner.hidden = false;
+        banner.querySelectorAll('[data-cookie-choice]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const choice = button.getAttribute('data-cookie-choice');
+                const before = readConsent();
+                try { localStorage.setItem('mt_consent', choice); } catch (error) {}
+                banner.hidden = true;
+                if (choice === 'granted' && typeof window.mtLoadTracking === 'function') {
+                    window.mtLoadTracking();
+                } else if (choice === 'denied') {
+                    clearTrackingCookies();
+                    if (before === 'granted' || window.mtTrackingLoaded) location.reload();
+                }
+            });
+        });
+        document.querySelectorAll('[data-cookie-settings]').forEach((button) => {
+            button.addEventListener('click', () => { banner.hidden = false; });
+        });
+    }
+
     const revealElements = document.querySelectorAll('[data-reveal]');
     if ('IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -118,6 +154,10 @@
                     status.classList.add('is-error');
                 }
             } finally {
+                const widget = form.querySelector('.cf-turnstile');
+                if (widget && window.turnstile) {
+                    try { window.turnstile.reset(widget); } catch (error) {}
+                }
                 if (button) {
                     button.disabled = false;
                     button.removeAttribute('aria-busy');

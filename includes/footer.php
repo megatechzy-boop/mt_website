@@ -39,6 +39,7 @@
         <span>&copy; <?= date('Y'); ?> Mega Techzy. All rights reserved.</span>
         <a href="/careers">Careers</a>
         <a href="/privacy-policy">Privacy Policy</a>
+        <button class="footer-cookie-link" type="button" data-cookie-settings>Cookie settings</button>
         <a href="/sitemap.xml">Sitemap</a>
     </div>
 </footer>
@@ -53,6 +54,17 @@
 </div>
 
 
+<div class="cookie-banner" data-cookie-banner hidden role="region" aria-label="Cookie choice">
+    <p>We use cookies for Google Analytics and Meta (Facebook) ads measurement only if you allow it. Cookies needed for the site and form security are always on. <a href="/privacy-policy#cookies">Privacy Policy</a></p>
+    <div class="cookie-banner-actions">
+        <button type="button" class="cookie-reject" data-cookie-choice="denied">Reject</button>
+        <button type="button" class="cookie-accept" data-cookie-choice="granted">Accept</button>
+    </div>
+</div>
+
+<?php if (turnstile_keys()['site'] !== ''): ?>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<?php endif; ?>
 <script src="<?= e(asset_url('js/main.js')); ?>" defer></script>
 </body>
 </html>

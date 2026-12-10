@@ -83,6 +83,28 @@ function form_age_seconds(?string $token): ?int
     return time() - (int) $parts[1];
 }
 
+// Version of the privacy notice a visitor agrees to on the enquiry form (saved with each lead).
+define('PRIVACY_NOTICE_VERSION', '2026-12-10');
+
+// Cloudflare Turnstile ("I am human" check). Keys live in includes/turnstile-config.php
+// (not in git, see turnstile-config.example.php) or TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY.
+// Without both keys the check is off and the form works as before.
+function turnstile_keys(): array
+{
+    static $keys = null;
+    if ($keys !== null) {
+        return $keys;
+    }
+    $file = __DIR__ . '/turnstile-config.php';
+    $config = is_file($file) ? require $file : [];
+    $config = is_array($config) ? $config : [];
+    $site = (string) (($config['site_key'] ?? '') ?: getenv('TURNSTILE_SITE_KEY') ?: '');
+    $secret = (string) (($config['secret_key'] ?? '') ?: getenv('TURNSTILE_SECRET_KEY') ?: '');
+    $keys = ($site !== '' && $secret !== '') ? ['site' => $site, 'secret' => $secret] : ['site' => '', 'secret' => ''];
+
+    return $keys;
+}
+
 function verify_csrf(?string $token): bool
 {
     return is_string($token) && hash_equals((string) ($_SESSION['csrf_token'] ?? ''), $token);

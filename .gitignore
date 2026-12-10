@@ -4,4 +4,5 @@ vendor/
 .env
 includes/mail-config.php
 includes/workflow-config.php
+includes/turnstile-config.php
 storage/rate-*.json
