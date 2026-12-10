@@ -127,6 +127,10 @@ include __DIR__ . '/includes/navbar.php';
                 </div>
             </article>
         </div>
+        <div class="container project-intro">
+            <p class="agency-kicker"><span></span> Recent client websites</p>
+        </div>
+        <?php include __DIR__ . '/includes/projects.php'; ?>
     </section>
 
     <section class="agency-services section">
@@ -172,7 +176,7 @@ include __DIR__ . '/includes/navbar.php';
             <?php endforeach; ?>
         </div>
         <div class="container industry-chip-row">
-            <span>Professional Services</span><span>Local Businesses</span><span>Retail</span><span>Lead-focused B2B</span>
+            <span>Healthcare Software</span><span>Coaching &amp; Wellness</span><span>Non-profit &amp; Trusts</span><span>Events &amp; Venues</span><span>Consulting</span><span>Local Businesses</span>
         </div>
     </section>
 

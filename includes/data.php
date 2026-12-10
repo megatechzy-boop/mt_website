@@ -269,6 +269,17 @@ $locations = array_replace($locations, require __DIR__ . '/maharashtra-cities.ph
 
 $industries = ['Manufacturing', 'Real Estate', 'Healthcare', 'Education', 'Retail', 'Ecommerce', 'Professional Services', 'Local Businesses'];
 
+// Recent client websites (shown by includes/projects.php on the home and Industries pages)
+$projects = [
+    ['name' => 'YourOPD', 'industry' => 'Healthcare software', 'work' => 'OPD clinic management software: website, admin panel and doctor panel', 'domain' => 'youropd.com'],
+    ['name' => 'Yashwantrao Chavan Smruti Bhavan', 'industry' => 'Memorial & trust', 'work' => 'Memorial complex website', 'domain' => 'ycbhavan.org'],
+    ['name' => 'Yoga Prosperity Model', 'industry' => 'Coaching', 'work' => 'Coaching website for yoga teachers', 'domain' => 'yogaprosperitymodel.com'],
+    ['name' => 'Late Venutai Chavan Multipurpose Hall', 'industry' => 'Events & venues', 'work' => 'Banquet and wedding venue website', 'domain' => 'venutaihall.com'],
+    ['name' => 'Katare Spinning Mills Limited', 'industry' => 'Manufacturing', 'work' => 'Corporate website', 'domain' => 'katarespinningmills.com'],
+    ['name' => 'Rajyog Consulting Group', 'industry' => 'Consulting', 'work' => 'Consulting and coaching website', 'domain' => 'rajyogconsulting.com'],
+    ['name' => 'Yoga Vidya Dham Pimpri Chinchwad', 'industry' => 'Non-profit', 'work' => 'Non-profit yoga institute website', 'domain' => 'yogavidyadhampcmc.com'],
+];
+
 $blogPosts = [
     [
         'title' => 'Google November 2026 Core Update: What Changed and What Business Websites Should Do',
