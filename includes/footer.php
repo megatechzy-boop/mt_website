@@ -52,20 +52,6 @@
     </div>
 </div>
 
-<aside class="floating-lead-bar" aria-label="Quick Contact & Lead Options">
-    <a href="https://wa.me/917020162163?text=Hi%20Mega%20Techzy%2C%20I%20want%20to%20rank%20my%20website%20and%20get%20more%20leads." class="floating-btn floating-btn-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 6.4 15.5A8 8 0 1 1 9 18.3L5 19Z"/><path d="M9 8.8c.4 2.7 2.1 4.5 5 5.3l1.2-1.2"/></svg>
-        <span>WhatsApp Us</span>
-    </a>
-    <a href="tel:+917020162163" class="floating-btn floating-btn-call" aria-label="Call Now">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span>Call Now</span>
-    </a>
-    <button class="floating-btn floating-btn-audit" type="button" data-open-modal aria-label="Get Free SEO & Website Audit">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <span>Free Audit</span>
-    </button>
-</aside>
 
 <script src="<?= e(asset_url('js/main.js')); ?>" defer></script>
 </body>
