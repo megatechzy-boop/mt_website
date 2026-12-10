@@ -271,13 +271,13 @@ $industries = ['Manufacturing', 'Real Estate', 'Healthcare', 'Education', 'Retai
 
 // Recent client websites (shown by includes/projects.php on the home and Industries pages)
 $projects = [
-    ['name' => 'YourOPD', 'industry' => 'Healthcare software', 'work' => 'OPD clinic management software: website, admin panel and doctor panel', 'domain' => 'youropd.com'],
-    ['name' => 'Yashwantrao Chavan Smruti Bhavan', 'industry' => 'Memorial & trust', 'work' => 'Memorial complex website', 'domain' => 'ycbhavan.org'],
-    ['name' => 'Yoga Prosperity Model', 'industry' => 'Coaching', 'work' => 'Coaching website for yoga teachers', 'domain' => 'yogaprosperitymodel.com'],
-    ['name' => 'Late Venutai Chavan Multipurpose Hall', 'industry' => 'Events & venues', 'work' => 'Banquet and wedding venue website', 'domain' => 'venutaihall.com'],
-    ['name' => 'Katare Spinning Mills Limited', 'industry' => 'Manufacturing', 'work' => 'Corporate website', 'domain' => 'katarespinningmills.com'],
-    ['name' => 'Rajyog Consulting Group', 'industry' => 'Consulting', 'work' => 'Consulting and coaching website', 'domain' => 'rajyogconsulting.com'],
-    ['name' => 'Yoga Vidya Dham Pimpri Chinchwad', 'industry' => 'Non-profit', 'work' => 'Non-profit yoga institute website', 'domain' => 'yogavidyadhampcmc.com'],
+    ['name' => 'YourOPD', 'industry' => 'Healthcare software', 'work' => 'OPD clinic management software: website, admin panel and doctor panel', 'domain' => 'youropd.com', 'image' => 'youropd.webp'],
+    ['name' => 'Yashwantrao Chavan Smruti Bhavan', 'industry' => 'Memorial & trust', 'work' => 'Memorial complex website', 'domain' => 'ycbhavan.org', 'image' => 'ycbhavan.webp'],
+    ['name' => 'Yoga Prosperity Model', 'industry' => 'Coaching', 'work' => 'Coaching website for yoga teachers', 'domain' => 'yogaprosperitymodel.com', 'image' => 'yogaprosperitymodel.webp'],
+    ['name' => 'Late Venutai Chavan Multipurpose Hall', 'industry' => 'Events & venues', 'work' => 'Banquet and wedding venue website', 'domain' => 'venutaihall.com', 'image' => 'venutaihall.webp'],
+    ['name' => 'Katare Spinning Mills Limited', 'industry' => 'Manufacturing', 'work' => 'Corporate website', 'domain' => 'katarespinningmills.com', 'image' => 'katarespinningmills.webp'],
+    ['name' => 'Rajyog Consulting Group', 'industry' => 'Consulting', 'work' => 'Consulting and coaching website', 'domain' => 'rajyogconsulting.com', 'image' => 'rajyogconsulting.webp'],
+    ['name' => 'Yoga Vidya Dham Pimpri Chinchwad', 'industry' => 'Non-profit', 'work' => 'Non-profit yoga institute website', 'domain' => 'yogavidyadhampcmc.com', 'image' => 'yogavidyadhampcmc.webp'],
 ];
 
 $blogPosts = [

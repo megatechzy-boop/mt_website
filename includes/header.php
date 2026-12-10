@@ -89,9 +89,6 @@ $schemas = array_merge(
     <link rel="icon" type="image/png" href="<?= e(asset_url('icons/favicon-transparent.png')); ?>">
     <link rel="apple-touch-icon" href="<?= e(asset_url('icons/favicon-transparent.png')); ?>">
     <link rel="preload" as="image" href="<?= e(asset_url('images/mega-techzy-logo-460.webp')); ?>" type="image/webp" fetchpriority="high">
-    <?php if ($path === ''): ?>
-        <link rel="preload" as="image" href="<?= e(asset_url('images/mega-techzy-digital-growth-hero.webp')); ?>" type="image/webp" fetchpriority="high">
-    <?php endif; ?>
     <link rel="preload" href="<?= e(asset_url('css/styles.min.css')); ?>" as="style">
     <link rel="stylesheet" href="<?= e(asset_url('css/styles.min.css')); ?>">
     <?php foreach ($schemas as $schema): ?>

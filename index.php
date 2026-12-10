@@ -109,27 +109,6 @@ include __DIR__ . '/includes/navbar.php';
             </div>
                     <a class="agency-button agency-button-outline" href="/contact">Discuss a project <?= icon_svg('arrow'); ?></a>
         </div>
-        <div class="container work-grid">
-            <article class="work-tile work-tile-wide" data-reveal>
-                <img src="<?= e(asset_url('images/mega-techzy-digital-growth-hero.webp')); ?>" alt="Digital growth dashboard and website design" loading="lazy" decoding="async" width="1712" height="960">
-                <div class="work-tile-overlay">
-                    <p>Digital Growth System</p>
-                    <h3>Websites that become the centre of your marketing.</h3>
-                    <span>Website development + analytics</span>
-                </div>
-            </article>
-            <article class="work-tile work-tile-brand" data-reveal>
-                <div class="work-brand-symbol">MT</div>
-                <div class="work-tile-overlay">
-                    <p>Brand Direction</p>
-                    <h3>Identity with a clear point of view.</h3>
-                    <span>Branding + creative strategy</span>
-                </div>
-            </article>
-        </div>
-        <div class="container project-intro">
-            <p class="agency-kicker"><span></span> Recent client websites</p>
-        </div>
         <?php include __DIR__ . '/includes/projects.php'; ?>
     </section>
 
