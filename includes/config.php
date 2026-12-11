@@ -21,6 +21,9 @@ define('SITE_URL', rtrim((string) (getenv('SITE_URL') ?: 'https://www.megatechzy
 define('CONTACT_EMAIL', (string) (getenv('CONTACT_EMAIL') ?: 'contact@megatechzy.com'));
 define('INFO_EMAIL', 'info@megatechzy.com');
 define('HR_EMAIL', 'hr@megatechzy.com');
+// Legal details shown on Contact, Terms and Refund pages (must match the Razorpay account)
+define('OWNER_NAME', 'Vinay Iranna Zunja');
+define('BUSINESS_ADDRESS', 'Mallikarjun Nagar, Solapur, Maharashtra 413006, India');
 define('CONTACT_PHONES', ['+917020162163', '+919975452779']);
 define('SOCIAL_URLS', [
     'LinkedIn' => 'https://in.linkedin.com/company/mega-techzy',

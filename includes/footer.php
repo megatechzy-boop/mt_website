@@ -31,13 +31,15 @@
             <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a>
             <a href="tel:<?= e(CONTACT_PHONES[0]); ?>">+91 70201 62163</a>
             <a href="tel:<?= e(CONTACT_PHONES[1]); ?>">+91 99754 52779</a>
-            <address class="footer-address">Solapur, Maharashtra</address>
+            <address class="footer-address"><?= e(BUSINESS_ADDRESS); ?></address>
             <button class="footer-enquiry" type="button" data-open-modal>Start an enquiry <span>&rarr;</span></button>
         </div>
     </div>
     <div class="container footer-bottom">
-        <span>&copy; <?= date('Y'); ?> Mega Techzy. All rights reserved.</span>
+        <span>&copy; <?= date('Y'); ?> Mega Techzy (proprietor: <?= e(OWNER_NAME); ?>). All rights reserved.</span>
         <a href="/careers">Careers</a>
+        <a href="/terms">Terms</a>
+        <a href="/refund-policy">Refund Policy</a>
         <a href="/privacy-policy">Privacy Policy</a>
         <button class="footer-cookie-link" type="button" data-cookie-settings>Cookie settings</button>
         <a href="/sitemap.xml">Sitemap</a>

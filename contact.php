@@ -28,6 +28,8 @@ include __DIR__ . '/includes/navbar.php';
                 <p><a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a></p>
                 <p><a href="mailto:<?= e(INFO_EMAIL); ?>"><?= e(INFO_EMAIL); ?></a></p>
                 <p><a href="tel:<?= e(CONTACT_PHONES[0]); ?>">+91 70201 62163</a><br><a href="tel:<?= e(CONTACT_PHONES[1]); ?>">+91 99754 52779</a></p>
+                <p>Mega Techzy (proprietor: <?= e(OWNER_NAME); ?>)<br><?= e(BUSINESS_ADDRESS); ?></p>
+                <p>Office hours: Monday to Saturday, 10 am to 7 pm.</p>
                 <p>Coverage: suitable projects across Maharashtra and India, with selected international website delivery.</p>
             </aside>
         </div>
