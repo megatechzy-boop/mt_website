@@ -60,6 +60,14 @@ include __DIR__ . '/includes/navbar.php';
             </ul>
             <p>You are responsible for the claims, offers and prices in content you ask us to publish, and for following the laws and platform rules of your industry.</p>
 
+            <h2>Your photos and videos</h2>
+            <p>Many posts and reels need photos or videos from you (for example shoots of your place, products, team or customers). If they do not reach us in time for that month&rsquo;s content calendar, the posts and reels that needed them cannot be made in that month. In that case:</p>
+            <ul>
+                <li>we are not responsible for those posts or reels not being made or published;</li>
+                <li>they are <strong>not carried forward</strong> to the next month, and the month&rsquo;s fee is not reduced or refunded for them.</li>
+            </ul>
+            <p>Where possible we suggest another post that does not need your material, so the month still has content.</p>
+
             <h2>Results</h2>
             <p>We work to improve reach, rankings and leads, but results depend on many things outside our control, such as platform algorithms, competition and your offer. We do not guarantee a specific ranking, number of leads, followers or sales.</p>
 

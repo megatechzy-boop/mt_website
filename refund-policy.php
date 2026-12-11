@@ -33,6 +33,7 @@ include __DIR__ . '/includes/navbar.php';
                 <li><strong>Cancel before the month&rsquo;s work starts</strong> (before we share that month&rsquo;s content calendar or start its work): full refund of that month&rsquo;s fee.</li>
                 <li><strong>After the month&rsquo;s work has started:</strong> that month&rsquo;s fee is not refunded, and we finish the month&rsquo;s work as planned.</li>
                 <li><strong>To stop a package:</strong> tell us at least 15 days before the next month starts. No further bills are made after that.</li>
+                <li><strong>Posts or reels waiting for your photos or videos:</strong> if your material does not reach us in time and they cannot be made that month, they are not carried forward and not refunded (see our <a href="/terms">Terms</a>).</li>
             </ul>
 
             <h2>One-time projects (websites, branding, videos)</h2>
