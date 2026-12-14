@@ -37,6 +37,8 @@
     </div>
     <div class="container footer-bottom">
         <span>&copy; <?= date('Y'); ?> Mega Techzy. All rights reserved.</span>
+        <a href="/pricing">Pricing</a>
+        <a href="/contact">Contact</a>
         <a href="/careers">Careers</a>
         <a href="/terms">Terms</a>
         <a href="/refund-policy">Refund Policy</a>

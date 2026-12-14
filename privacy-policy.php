@@ -24,7 +24,7 @@ include __DIR__ . '/includes/navbar.php';
     </section>
     <article class="section article">
         <div class="container narrow">
-            <p><strong>Last updated: 11 December 2026</strong></p>
+            <p><strong>Last updated: 14 December 2026</strong></p>
 
             <p><strong>In short:</strong> we collect the details you type into our enquiry form only to reply to you, with your consent. We do not sell your data. Analytics and ads cookies run only if you click Accept. We keep enquiry details for up to 2 years. You can ask us to see, correct or delete your data at any time by writing to <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a>.</p>
 
@@ -66,7 +66,7 @@ include __DIR__ . '/includes/navbar.php';
                 <li><strong>FormSubmit</strong> (formsubmit.co), which delivers your enquiry to our email inbox, and <strong>our email provider</strong>.</li>
                 <li><strong>Cloudflare</strong>, for the Turnstile spam check.</li>
                 <li><strong>Meta (WhatsApp)</strong>, if we reply to you on WhatsApp.</li>
-                <li><strong>Razorpay</strong>, our payment gateway, when a client pays a bill online. Card, UPI and bank details are typed on Razorpay's secure page; we never see or store them, we only get the payment status, amount and reference.</li>
+                <li><strong>Cashfree Payments</strong>, our payment gateway, when a client pays a bill online. Card, UPI and bank details are typed on Cashfree's secure page; we never see or store them, we only get the payment status, amount and reference.</li>
                 <li><strong>Google and Meta</strong>, only if you click Accept on the cookie banner.</li>
             </ul>
             <p>Some of these services may process data outside India. We may also disclose data when the law requires it, or to protect our rights or someone's safety.</p>

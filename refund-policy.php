@@ -24,7 +24,7 @@ include __DIR__ . '/includes/navbar.php';
     </section>
     <article class="section article">
         <div class="container narrow">
-            <p><strong>Last updated: 11 December 2026</strong></p>
+            <p><strong>Last updated: 14 December 2026</strong></p>
 
             <p><strong>In short:</strong> cancel before we start and you get a full refund. Once a month&rsquo;s work has started, that month is not refunded. Money spent on ads with Meta or Google cannot be refunded by us. Refunds reach you within 5&ndash;7 working days after we approve them.</p>
 
@@ -54,7 +54,7 @@ include __DIR__ . '/includes/navbar.php';
 
             <h2>How refunds are paid</h2>
             <ul>
-                <li>Refunds go back to the same method you paid with: card, UPI, netbanking or wallet through Razorpay, or bank transfer to the account you paid from.</li>
+                <li>Refunds go back to the same method you paid with: card, UPI, netbanking or wallet through our payment gateway, or bank transfer to the account you paid from.</li>
                 <li>We approve a refund within 2 working days of agreeing it. The money reaches you within 5&ndash;7 working days after that, depending on your bank.</li>
                 <li>For an online payment, the gateway&rsquo;s convenience fee is refunded together with the payment when the full payment is refunded.</li>
             </ul>

@@ -24,7 +24,7 @@ include __DIR__ . '/includes/navbar.php';
     </section>
     <article class="section article">
         <div class="container narrow">
-            <p><strong>Last updated: 11 December 2026</strong></p>
+            <p><strong>Last updated: 14 December 2026</strong></p>
 
             <h2>Who we are</h2>
             <p>Mega Techzy is a proprietorship of <?= e(OWNER_NAME); ?>, registered under Udyam (MSME), at <?= e(BUSINESS_ADDRESS); ?> (&ldquo;we&rdquo;, &ldquo;us&rdquo;). These terms apply to everyone who uses www.megatechzy.com or buys our services (&ldquo;you&rdquo;, &ldquo;the client&rdquo;). By paying a bill or accepting a proposal you agree to them.</p>
@@ -41,11 +41,11 @@ include __DIR__ . '/includes/navbar.php';
             </ul>
 
             <h2>Online payments</h2>
-            <p>You can pay a bill by bank transfer, UPI, or online through our payment gateway Razorpay (card, UPI, netbanking or wallet).</p>
+            <p>You can pay a bill by bank transfer, UPI, or online through our payment gateway Cashfree Payments (card, UPI, netbanking or wallet).</p>
             <ul>
                 <li>Payments by <strong>UPI have no extra charge</strong>.</li>
                 <li>Payments by <strong>card, netbanking or wallet carry the gateway&rsquo;s convenience fee</strong>, paid by you. The exact fee is shown on the payment page before you pay, and you can switch to UPI to avoid it.</li>
-                <li>Card and bank details are entered on Razorpay&rsquo;s secure page. We never see or store them.</li>
+                <li>Card and bank details are entered on the gateway&rsquo;s secure page. We never see or store them.</li>
                 <li>Your receipt is issued as soon as the payment is confirmed.</li>
             </ul>
 
