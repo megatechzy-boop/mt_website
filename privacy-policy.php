@@ -24,7 +24,7 @@ include __DIR__ . '/includes/navbar.php';
     </section>
     <article class="section article">
         <div class="container narrow">
-            <p><strong>Last updated: 14 December 2026</strong></p>
+            <p><strong>Last updated: 19 December 2026</strong></p>
 
             <p><strong>In short:</strong> we collect the details you type into our enquiry form only to reply to you, with your consent. We do not sell your data. Analytics and ads cookies run only if you click Accept. We keep enquiry details for up to 2 years. You can ask us to see, correct or delete your data at any time by writing to <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a>.</p>
 
@@ -34,6 +34,7 @@ include __DIR__ . '/includes/navbar.php';
             <h2>What we collect</h2>
             <ul>
                 <li><strong>Enquiry form:</strong> your name, phone number, email address, company name (optional), the service you are interested in, your message, and which page the form was on.</li>
+                <li><strong>Paid Instagram audit (&#8377;499):</strong> on the audit form you give your name, WhatsApp number, Instagram ID, business type, marketing budget and when you want to start. We also look at your public Instagram profile and posts to write the audit. We never ask for your Instagram password.</li>
                 <li><strong>Your consent:</strong> the date and version of this policy you agreed to when you sent the form.</li>
                 <li><strong>Security data:</strong> to block spam and abuse, our server briefly uses your IP address. Cloudflare Turnstile, our &ldquo;I am human&rdquo; check, may also process your IP address and browser details.</li>
                 <li><strong>Analytics and ads data, only if you click Accept:</strong> pages visited, device and browser type, approximate location and actions such as sending an enquiry, through Google Analytics and the Meta (Facebook) Pixel.</li>
@@ -43,6 +44,7 @@ include __DIR__ . '/includes/navbar.php';
             <h2>Why we use it</h2>
             <ul>
                 <li>To reply to your enquiry by phone, WhatsApp or email, understand your needs and send you a proposal.</li>
+                <li>If you buy the Instagram audit: to prepare it, send it to you on WhatsApp, have one call with you about it, and handle a refund if you ask for one.</li>
                 <li>To keep a record of enquiries in our internal customer management system (CRM), so the right team member follows up.</li>
                 <li>To protect the website and form from spam, fraud and abuse.</li>
                 <li>If you accept cookies: to measure website visits and the results of our own advertising.</li>
@@ -66,7 +68,7 @@ include __DIR__ . '/includes/navbar.php';
                 <li><strong>FormSubmit</strong> (formsubmit.co), which delivers your enquiry to our email inbox, and <strong>our email provider</strong>.</li>
                 <li><strong>Cloudflare</strong>, for the Turnstile spam check.</li>
                 <li><strong>Meta (WhatsApp)</strong>, if we reply to you on WhatsApp.</li>
-                <li><strong>Cashfree Payments</strong>, our payment gateway, when a client pays a bill online. Card, UPI and bank details are typed on Cashfree's secure page; we never see or store them, we only get the payment status, amount and reference.</li>
+                <li><strong>Cashfree Payments</strong>, our payment gateway, when a client pays a bill or buys the Instagram audit online. For the audit we give Cashfree your name and phone number to make the payment. Card, UPI and bank details are typed on Cashfree's secure page; we never see or store them, we only get the payment status, amount and reference.</li>
                 <li><strong>Google and Meta</strong>, only if you click Accept on the cookie banner.</li>
             </ul>
             <p>Some of these services may process data outside India. We may also disclose data when the law requires it, or to protect our rights or someone's safety.</p>
@@ -74,6 +76,7 @@ include __DIR__ . '/includes/navbar.php';
             <h2>How long we keep it</h2>
             <ul>
                 <li><strong>Enquiry details:</strong> up to 2 years after we receive them, then deleted. The website's own copy is deleted automatically.</li>
+                <li><strong>Instagram audit details:</strong> up to 2 years after the audit, then deleted. Payment records are kept for as long as tax and accounting law requires.</li>
                 <li><strong>If you become our client:</strong> for as long as we work together, and afterwards for as long as tax and accounting law requires.</li>
                 <li><strong>Spam and security logs:</strong> 30 days. Rate-limit records: 1 day.</li>
                 <li><strong>Analytics data:</strong> as set in Google Analytics and Meta, and only if you clicked Accept.</li>
